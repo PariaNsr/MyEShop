@@ -1,0 +1,10 @@
+﻿@model Product
+<div class="col-md-3">
+    <div class="card h-100 shadow-sm border-dark rounded-3">
+        <img src="~/img/@(Model.Id).jpg" class="card-img-top img-thumbnail" alt="@Model.Name" />
+        <div class="card-body text-center">
+            <h5 class="card-title">@Model.Name</h5>
+            <a class="btn-primary"  asp-action="Detail" asp-controller="Home" asp-route-id="@Model.Id">جزئیات محصول</a>
+        </div>
+    </div>
+</div>

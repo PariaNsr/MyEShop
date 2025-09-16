@@ -1,0 +1,28 @@
+﻿@model DetailViewModel
+@{
+    ViewData["Title"] = "جزئیات";
+}
+<div >
+    <h4>@Model.Product.Name</h4>
+    <hr/>
+    <img class="img-thumbnail" 
+         src="@($"/img/{Model.Product.Id}.jpg")" 
+         alt="@Model.Product.Name"
+         width="300"
+         height="300"/>
+    <h4>@Model.Product.Description</h4>
+    <h4>قیمت: @Model.Product.Item.Price</h4>
+    <dl>
+        @foreach (var item in Model.Categories)
+        {
+            <dt>@item.Name</dt>
+            <dd>@item.Description</dd>
+        }
+    </dl>
+    <div>
+        <a class="btn btn-primary"
+           asp-controller="Home"
+           asp-action="AddToCart"
+           asp-route-itemId="@Model.Product.ItemId">افزودن به سبد خرید</a>
+    </div>
+</div>
